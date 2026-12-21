@@ -77,9 +77,12 @@ func main() {
 	}))
 	// srv := handler.NewDefaultServer(dct.NewExecutableSchema())
 
+	//srv.AddTransport(transport.SSE{})
+
 	srv.AddTransport(transport.Options{})
 	srv.AddTransport(transport.GET{})
 	srv.AddTransport(transport.POST{})
+	srv.AddTransport(transport.Websocket{})
 
 	srv.SetQueryCache(lru.New[*ast.QueryDocument](1000))
 

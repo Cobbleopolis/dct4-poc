@@ -9,6 +9,7 @@ import (
 	"entgo.io/contrib/entgql"
 	"entgo.io/ent/entc"
 	"entgo.io/ent/entc/gen"
+	"github.com/cobbleopolis/dragoncontimer/ent/schema"
 )
 
 func main() {
@@ -17,6 +18,7 @@ func main() {
 		entgql.WithSchemaGenerator(),
 		entgql.WithSchemaPath("ent.graphql"),
 		entgql.WithWhereInputs(true),
+		entgql.WithSchemaHook(schema.SubscriptionSchemaHook),
 	)
 	if err != nil {
 		log.Fatalf("creating entgql extension: %v", err)

@@ -47,5 +47,6 @@ func (Station) Annotations() []schema.Annotation {
 		entgql.RelayConnection(),
 		entgql.QueryField(),
 		entgql.Mutations(entgql.MutationCreate(), entgql.MutationUpdate()),
+		Subscriptions("Created", "Updated"),
 	}
 }

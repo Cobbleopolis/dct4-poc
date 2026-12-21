@@ -7,6 +7,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 
 	"entgo.io/contrib/entgql"
 	"github.com/cobbleopolis/dragoncontimer/ent"
@@ -41,7 +42,23 @@ func (r *queryResolver) Stations(ctx context.Context, after *entgql.Cursor[uuid.
 	// panic(fmt.Errorf("not implemented: Stations - stations"))
 }
 
+// StationCreated is the resolver for the stationCreated field.
+func (r *subscriptionResolver) StationCreated(ctx context.Context) (<-chan *ent.Station, error) {
+	panic(fmt.Errorf("not implemented: StationCreated - stationCreated"))
+}
+
+// StationUpdated is the resolver for the stationUpdated field.
+func (r *subscriptionResolver) StationUpdated(ctx context.Context) (<-chan *ent.Station, error) {
+	panic(fmt.Errorf("not implemented: StationUpdated - stationUpdated"))
+}
+
 // Query returns QueryResolver implementation.
 func (r *Resolver) Query() QueryResolver { return &queryResolver{r} }
 
-type queryResolver struct{ *Resolver }
+// Subscription returns SubscriptionResolver implementation.
+func (r *Resolver) Subscription() SubscriptionResolver { return &subscriptionResolver{r} }
+
+type (
+	queryResolver        struct{ *Resolver }
+	subscriptionResolver struct{ *Resolver }
+)

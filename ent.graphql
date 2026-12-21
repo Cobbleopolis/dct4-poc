@@ -285,6 +285,10 @@ input StationWhereInput {
   orderpriorityLT: Int
   orderpriorityLTE: Int
 }
+type Subscription {
+  stationCreated: Station!
+  stationUpdated: Station!
+}
 """
 The builtin Time type
 """
