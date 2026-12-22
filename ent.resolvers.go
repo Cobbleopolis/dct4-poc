@@ -44,12 +44,23 @@ func (r *queryResolver) Stations(ctx context.Context, after *entgql.Cursor[uuid.
 
 // StationCreated is the resolver for the stationCreated field.
 func (r *subscriptionResolver) StationCreated(ctx context.Context) (<-chan *ent.Station, error) {
-	panic(fmt.Errorf("not implemented: StationCreated - stationCreated"))
+	return r.Brokers.StationCreate.Subscribe(ctx), nil
+	// panic(fmt.Errorf("not implemented: StationCreated - stationCreated"))
 }
 
 // StationUpdated is the resolver for the stationUpdated field.
 func (r *subscriptionResolver) StationUpdated(ctx context.Context) (<-chan *ent.Station, error) {
-	panic(fmt.Errorf("not implemented: StationUpdated - stationUpdated"))
+	if r == nil {
+		panic(fmt.Errorf("r is nil"))
+	}
+	if r.Brokers == nil {
+		panic(fmt.Errorf("Brokers is nil"))
+	}
+	if r.Brokers.StationUpdate == nil {
+		panic(fmt.Errorf("StationUpdate is nil"))
+	}
+	return r.Brokers.StationUpdate.Subscribe(ctx), nil
+	// panic(fmt.Errorf("not implemented: StationUpdated - stationUpdated"))
 }
 
 // Query returns QueryResolver implementation.

@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"time"
 
 	// "time"
 
@@ -70,11 +71,7 @@ func main() {
 	}
 
 	// srv := handler.New(NewExecutableSchema(Config{Resolvers: &Resolver{}}))
-	srv := handler.NewDefaultServer(NewExecutableSchema(Config{
-		Resolvers: &Resolver{
-			client: client,
-		},
-	}))
+	srv := handler.NewDefaultServer(NewSchema(client))
 	// srv := handler.NewDefaultServer(dct.NewExecutableSchema())
 
 	//srv.AddTransport(transport.SSE{})
@@ -82,7 +79,13 @@ func main() {
 	srv.AddTransport(transport.Options{})
 	srv.AddTransport(transport.GET{})
 	srv.AddTransport(transport.POST{})
-	srv.AddTransport(transport.Websocket{})
+	srv.AddTransport(transport.Websocket{
+		KeepAlivePingInterval: 10 * time.Second,
+		InitFunc: func(ctx context.Context, initPayload transport.InitPayload) (context.Context, *transport.InitPayload, error) {
+			// Validate auth tokens from connection_init here; HTTP headers are not sent per frame.
+			return ctx, &initPayload, nil
+		},
+	})
 
 	srv.SetQueryCache(lru.New[*ast.QueryDocument](1000))
 
